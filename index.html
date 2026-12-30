@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rupesh Kumar’s universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Space+Grotesk&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#03020c;--ink:#eef1ff;--hi:#4de8ff}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Space Grotesk",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+section{position:relative;height:100vh;box-sizing:border-box;display:flex;align-items:center;padding:6vw;pointer-events:none}
+.c{max-width:360px;pointer-events:auto;border-left:2px solid var(--hi);padding:4px 0 4px 20px;text-shadow:0 0 12px #000,0 0 4px #000}
+h2{font:900 30px/1.2 Orbitron,sans-serif;margin:0 0 10px}p{margin:0}
+.end{align-items:flex-end;justify-content:center;text-align:center}.end .c{border:0;padding:0}
+a{display:inline-block;margin:14px 6px 0;padding:10px 18px;border:1px solid var(--hi);color:var(--ink);text-decoration:none;text-shadow:none}
+a:hover,a:focus-visible{background:var(--hi);color:var(--bg)}
+nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:grid;gap:12px;z-index:2}
+nav button{width:11px;height:11px;padding:0;border:1px solid var(--hi);background:none;transform:rotate(45deg);cursor:pointer}
+nav button[aria-current]{background:var(--hi);box-shadow:0 0 12px var(--hi)}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#4de8ff,#ff4fd8,#ffb25c);z-index:2}
+@media(max-aspect-ratio:1/1){section{align-items:flex-end;padding-bottom:12vh}}
+</style></head><body>
+<canvas id="v" aria-hidden="true"></canvas><nav aria-label="Sectors"></nav><div id="bar"></div>
+<section class="end"><div class="c"><p>I fell into code. I never came out.<br>Scroll to fly. Move to push the stars. Click to blast them.</p></div></section>
+<section><div class="c"><h2>Where it began</h2><p>A blinking cursor and a lot of errors. It turns out a bug is just the universe asking a better question.</p></div></section>
+<section><div class="c"><h2>Web core</h2><p>HTML, CSS, JavaScript, React, Bootstrap, Node.js and Express, all in orbit around one nucleus.</p></div></section>
+<section><div class="c"><h2>Data vault</h2><p>MongoDB, MySQL and Firebase hold the memory. AWS and Apache keep the lights on.</p></div></section>
+<section><div class="c"><h2>Holodeck</h2><p>Unity 3D, Unreal Engine 5 and C++. This is where screens turn into places.</p></div></section>
+<section><div class="c"><h2>Event horizon</h2><p>Also aboard: C, Java, Python, Figma and Tableau. Still learning, still pulling in more.</p></div></section>
+<section class="end"><div class="c"><p>Building something interesting? Open a channel.</p>
+<a href="https://github.com/rupeshkumar18123" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/rupeshkumar18123" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/rupesh_singh_18123" target="_blank" rel="noopener">Instagram</a></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+if(!window.THREE)return;
+var R=Math.random,S=Math.sin,C=Math.cos,T=Math.PI*2,N=innerWidth<700?9000:18000;
+var ren;try{ren=new THREE.WebGLRenderer({canvas:v,antialias:false})}catch(e){return}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setClearColor(0x03020c);
+var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.1,1000);cam.position.z=70;
+function G(){return (R()+R()+R()-1.5)}
+var shapes,loaded=-1,lw,lh;
+function words(lines,w){
+  var c=document.createElement('canvas');c.width=800;c.height=400;
+  var x=c.getContext('2d'),p=[],i,j;
+  x.font='900 150px Orbitron, Arial Black, sans-serif';x.textAlign='center';x.fillStyle='#fff';
+  x.fillText(lines[0],400,180,780);x.fillText(lines[1],400,340,780);
+  var d=x.getImageData(0,0,800,400).data;
+  for(j=0;j<400;j+=3)for(i=0;i<800;i+=3)if(d[(j*800+i)*4+3]>128)p.push([i,j]);
+  return function(){var q=p[R()*p.length|0];return[(q[0]-400+R()*2)*w/800,(230-q[1]+R()*2)*w/800,G()*1.5]}
+}
+function build(){
+  var a=innerWidth/innerHeight,W=80.8*a,wide=a>1,tw=Math.min(95,W*.92),ox=wide?17:0,oy=wide?0:12,k=wide?1:Math.min(1,W/62);
+  var gens=[
+    words(['RUPESH','KUMAR'],tw),
+    function(i){var d=Math.pow(R(),.6)*30,q=(i%4)*T/4+d*.2+G()*.4,y=G()*3*(1-d/32),z=S(q)*d;return[C(q)*d,y+z*.45,z]},
+    function(i){if(i%3==0){var u=R()*2-1,q=R()*T,r=Math.sqrt(1-u*u)*7;return[C(q)*r,u*7,S(q)*r]}
+      var t=R()*T,n=i%5%3,x=C(t)*26+G()*.6,y=S(t)*8+G()*.6,o=n*T/6;return[x*C(o)-y*S(o),x*S(o)+y*C(o),S(t)*18]},
+    function(i){function g(){return Math.round(R()*4)*8-16}var p=[g(),g(),g()];p[i%3]=R()*32-16;return p},
+    function(){var x=R()*56-28,z=R()*56-28,y=S(x*.25)*C(z*.22)*6-6;return[x,y+z*.35,z]},
+    function(i){var q=R()*T;if(i%5==0){var h=10+G()*.8;return[C(q)*h,S(q)*h,0]}var r=10+Math.pow(R(),2)*22;return[C(q)*r,G()*.5,S(q)*r]},
+    words(['SAY','HI'],tw*.8)
+  ];
+  shapes=gens.map(function(f,s){
+    var out=new Float32Array(N*3),mid=s>0&&s<6;
+    for(var i=0;i<N;i++){var p=f(i),m=mid?k:1;out[i*3]=p[0]*m+(mid?ox:0);out[i*3+1]=p[1]*m+(mid?oy:4);out[i*3+2]=p[2]*m}
+    return out});
+  shapes.o=new THREE.Vector2(ox,oy);lw=innerWidth;lh=innerHeight;loaded=-1;
+  ren.setSize(innerWidth,innerHeight,false);cam.aspect=a;cam.updateProjectionMatrix();
+}
+var geo=new THREE.BufferGeometry(),seed=new Float32Array(N).map(R);
+geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));
+geo.setAttribute('to',new THREE.BufferAttribute(new Float32Array(N*3),3));
+geo.setAttribute('s',new THREE.BufferAttribute(seed,1));
+var U={mixv:{value:0},time:{value:0},burst:{value:0},mouse:{value:new THREE.Vector2(999,999)},px:{value:1},
+  ra:{value:0},rb:{value:0},ha:{value:0},hb:{value:0},o:{value:new THREE.Vector2()},c1:{value:new THREE.Color()},c2:{value:new THREE.Color()}};
+var mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+vertexShader:[
+'attribute vec3 to;attribute float s;uniform float mixv,time,burst,px,ra,rb,ha,hb;uniform vec2 mouse,o;uniform vec3 c1,c2;varying vec3 col;',
+'vec3 turn(vec3 p,float a,float disk){p.xy-=o;float d=step(.5,disk)*step(abs(p.y),1.2);float g=a+d*time*.5;',
+' p.xz=mat2(cos(g),sin(g),-sin(g),cos(g))*p.xz;p.y+=disk*p.z*.22;p.xy+=o;return p;}',
+'void main(){float m=smoothstep(0.,1.,clamp(mixv*1.4-s*.4,0.,1.));',
+' vec3 p=mix(turn(position,ra,ha),turn(to,rb,hb),m);',
+' p+=sin(m*3.1416)*14.*vec3(sin(s*91.+time),cos(s*47.+time),sin(s*133.));',
+' p+=.25*vec3(sin(time+s*60.),cos(time*1.3+s*30.),sin(time*.7+s*90.));',
+' p+=normalize(p+.001)*burst*s*40.;',
+' vec2 d=p.xy-mouse;p.xy+=normalize(d+.001)*smoothstep(10.,0.,length(d))*6.;',
+' vec4 mv=modelViewMatrix*vec4(p,1.);col=mix(c1,c2,s);',
+' gl_PointSize=px*(.5+s*s)/-mv.z;gl_Position=projectionMatrix*mv;}'].join('\n'),
+fragmentShader:'varying vec3 col;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;gl_FragColor=vec4(col+(1.-d)*.3,pow(1.-d,1.4));}'});
+var pts=new THREE.Points(geo,mat);pts.frustumCulled=false;scene.add(pts);
+var M=700,star=new Float32Array(M*6),sg=new THREE.BufferGeometry();
+for(var i=0;i<M;i++){var q=R()*T,r=12+R()*110,z=R()*300-220;star.set([C(q)*r,S(q)*r,z,C(q)*r,S(q)*r,z],i*6)}
+sg.setAttribute('position',new THREE.BufferAttribute(star,3));
+var lines=new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:0x9fb4ff,transparent:true,opacity:.55}));
+lines.frustumCulled=false;scene.add(lines);
+var pal=['#4de8ff','#ff4fd8','#8b6cff','#4de8ff','#61dafb','#7dff9a','#4de8ff','#8b6cff','#7dff9a','#ff4fd8','#ffb25c','#ff5a3c','#ff4fd8','#4de8ff'].map(function(h){return new THREE.Color(h)});
+var spin=[0,.12,.25,.3,.1,0,0],secs=document.querySelectorAll('section'),nav=document.querySelector('nav');
+secs.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Go to sector '+(i+1));
+  b.onclick=function(){s.scrollIntoView({behavior:'smooth'})};nav.appendChild(b)});
+var cur=0,mx=0,my=0,clock=new THREE.Clock(),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2;U.mouse.value.set(mx*40.4*cam.aspect,my*40.4)});
+addEventListener('pointerdown',function(e){if(!e.target.closest('a,button')&&!calm)U.burst.value=1});
+addEventListener('resize',function(){if(innerWidth!==lw||Math.abs(innerHeight-lh)>150)build()});
+function frame(){
+  var t=clock.getElapsedTime(),goal=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*6;
+  cur+=(goal-cur)*.07;
+  var i=Math.max(0,Math.min(5,Math.floor(cur))),f=Math.max(0,Math.min(1,(cur-i-.1)/.8));
+  if(i!==loaded){loaded=i;var A=geo.attributes;A.position.array.set(shapes[i]);A.to.array.set(shapes[i+1]);A.position.needsUpdate=A.to.needsUpdate=true}
+  U.mixv.value=f;U.time.value=calm?0:t;U.burst.value*=.93;U.o.value.copy(shapes.o);U.px.value=innerHeight*ren.getPixelRatio()*.3;
+  function sw(n){return n==1||n==3||n==2||n==4?Math.sin(t*spin[n])*(n==4?.6:1.2):0}
+  U.ra.value=calm?0:sw(i);U.rb.value=calm?0:sw(i+1);U.ha.value=i==5?1:0;U.hb.value=i+1==5?1:0;
+  U.c1.value.copy(pal[i*2]).lerp(pal[i*2+2],f);U.c2.value.copy(pal[i*2+1]).lerp(pal[i*2+3],f);
+  var warp=calm?0:Math.min(1,Math.abs(goal-cur));
+  for(var j=0;j<M;j++){var z=star[j*6+2]+(calm?0:.15+warp*7);if(z>75)z=-220;star[j*6+2]=z;star[j*6+5]=z-.4-warp*30}
+  sg.attributes.position.needsUpdate=true;
+  cam.position.x+=(mx*5-cam.position.x)*.04;cam.position.y+=(my*3-cam.position.y)*.04;cam.lookAt(0,0,0);
+  bar.style.width=goal/6*100+'%';
+  [].forEach.call(nav.children,function(b,n){n==Math.round(goal)?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
+  ren.render(scene,cam);requestAnimationFrame(frame);
+}
+var started=false;function go(){if(started)return;started=true;build();frame()}
+if(document.fonts)document.fonts.load('900 150px Orbitron').then(go,go);
+setTimeout(go,1500);
+})();
+</script></body></html>
